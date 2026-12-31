@@ -209,7 +209,7 @@ final class ServerComponentResolverTest
     public function aResultDecoratorThatIsNoDecoratorFails(): void
     {
         Assert::string($this->failure(['result_decorators' => [GreetingTool::class]], [GreetingTool::class => new GreetingTool(prefix: 'Hi')]))
-            ->contains('must implement Rasuvaeff\\Mcp\\Interceptor\\ToolResultDecoratorInterface');
+            ->contains('must implement ' . \Rasuvaeff\Mcp\Interceptor\ToolResultDecoratorInterface::class);
     }
 
     public function aServiceOfAnotherTypeFails(): void
