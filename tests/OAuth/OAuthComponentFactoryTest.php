@@ -52,13 +52,13 @@ final class OAuthComponentFactoryTest
         yield 'tool scopes not a map' => [[...self::VALID, 'scopes' => ['tools' => 'greet']], 'rasuvaeff/yii3-mcp oauth.scopes.tools must map a name to a list of scopes'];
         yield 'tool scopes keyed by position' => [[...self::VALID, 'scopes' => ['tools' => [['mcp:write']]]], 'rasuvaeff/yii3-mcp oauth.scopes.tools must map a name to a list of scopes'];
         yield 'tool scope not a list' => [[...self::VALID, 'scopes' => ['tools' => ['greet' => 'mcp:write']]], 'rasuvaeff/yii3-mcp oauth.scopes.tools.greet must be a list of strings'];
-        yield 'validator of the wrong type' => [[...self::VALID, 'validator' => 'not-a-validator'], 'rasuvaeff/yii3-mcp oauth.validator "not-a-validator" must resolve to Mcp\Server\Transport\Http\OAuth\AuthorizationTokenValidatorInterface'];
-        yield 'cache of the wrong type' => [[...self::VALID, 'cache' => 'not-a-validator'], 'rasuvaeff/yii3-mcp oauth.cache must resolve to Psr\Cache\CacheItemPoolInterface (it caches the issuer metadata and the signing keys)'];
+        yield 'validator of the wrong type' => [[...self::VALID, 'validator' => 'not-a-validator'], 'rasuvaeff/yii3-mcp oauth.validator "not-a-validator" must resolve to ' . \Mcp\Server\Transport\Http\OAuth\AuthorizationTokenValidatorInterface::class];
+        yield 'cache of the wrong type' => [[...self::VALID, 'cache' => 'not-a-validator'], 'rasuvaeff/yii3-mcp oauth.cache must resolve to ' . \Psr\Cache\CacheItemPoolInterface::class . ' (it caches the issuer metadata and the signing keys)'];
     }
 
     public function aContainerEntryOfTheWrongTypeIsNamed(): void
     {
-        Expect::exception(\InvalidArgumentException::class)->withMessage('The container entry Psr\Http\Message\ResponseFactoryInterface is not an instance of it');
+        Expect::exception(\InvalidArgumentException::class)->withMessage('The container entry ' . \Psr\Http\Message\ResponseFactoryInterface::class . ' is not an instance of it');
 
         $this->factory(self::VALID, [ResponseFactoryInterface::class => new \stdClass()])->metadataHandler();
     }
